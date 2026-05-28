@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexus Arcade Labs | Desafiando sua mente. Testando seus reflexos.</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Rajdhani:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+<base target="_blank">
+</head>
+<body>
+    <!-- Custom Cursor -->
+    <div class="cursor" id="cursor"></div>
+    <div class="cursor-follower" id="cursor-follower"></div>
+
+    <!-- Loading Screen -->
+    <div class="loading-screen" id="loading-screen">
+        <div class="loading-logo">NEXUS ARCADE LABS</div>
+        <div class="loading-bar-container">
+            <div class="loading-bar" id="loading-bar"></div>
+        </div>
+        <div class="loading-text" id="loading-text">Inicializando sistema...</div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <a href="#" class="nav-logo">NEXUS</a>
+        <ul class="nav-links" id="nav-links">
+            <li><a href="#hero">Início</a></li>
+            <li><a href="#jogos">Jogos</a></li>
+            <li><a href="#ranking">Ranking</a></li>
+            <li><a href="#sobre">Sobre</a></li>
+            <li><a href="#contato">Contato</a></li>
+        </ul>
+        <button class="hamburger" id="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <canvas id="particles-canvas"></canvas>
+        <div class="hero-content">
+            <h1 class="hero-title">
+                <span class="glitch-text" data-text="NEXUS ARCADE LABS">NEXUS ARCADE LABS</span>
+            </h1>
+            <p class="hero-subtitle">Entre no laboratório onde habilidade, inteligência e velocidade definem os vencedores.</p>
+            <div class="hero-buttons">
+                <a href="#jogos" class="btn btn-primary">Jogar Agora</a>
+                <a href="#jogos" class="btn btn-secondary">Conheça os Jogos</a>
+            </div>
+            <div class="hero-stats">
+                <div class="stat-item fade-in">
+                    <div class="stat-number" data-target="50000">0</div>
+                    <div class="stat-label">Jogadores</div>
+                </div>
+                <div class="stat-item fade-in">
+                    <div class="stat-number" data-target="1200000">0</div>
+                    <div class="stat-label">Partidas</div>
+                </div>
+                <div class="stat-item fade-in">
+                    <div class="stat-number" data-target="4">0</div>
+                    <div class="stat-label">Desafios Exclusivos</div>
+                </div>
+                <div class="stat-item fade-in">
+                    <div class="stat-number" data-target="1">0</div>
+                    <div class="stat-label">Ranking Global</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Games Section -->
+    <section id="jogos">
+        <h2 class="section-title fade-in">DESAFIOS NEXUS</h2>
+        <p class="section-subtitle fade-in">Escolha seu desafio e prove suas habilidades no laboratório.</p>
+        <div class="games-grid">
+            <div class="game-card fade-in" data-game="reflexo">
+                <div class="game-card-image">🎯</div>
+                <div class="game-card-content">
+                    <h3 class="game-card-title">REFLEXO EXTREMO</h3>
+                    <p class="game-card-desc">Alvos aparecem aleatoriamente na tela. Clique o mais rápido possível antes que desapareçam!</p>
+                    <div class="game-card-difficulty">
+                        <span class="difficulty-dot active"></span>
+                        <span class="difficulty-dot active"></span>
+                        <span class="difficulty-dot active"></span>
+                        <span class="difficulty-label">Difícil</span>
+                    </div>
+                    <button class="btn btn-primary" onclick="openGame('reflexo')">Jogar</button>
+                </div>
+            </div>
+
+            <div class="game-card fade-in" data-game="hacker">
+                <div class="game-card-image">👾</div>
+                <div class="game-card-content">
+                    <h3 class="game-card-title">CAÇA AO HACKER</h3>
+                    <p class="game-card-desc">Encontre o hacker escondido entre vários personagens. Quanto mais rápido, maior o bônus!</p>
+                    <div class="game-card-difficulty">
+                        <span class="difficulty-dot active"></span>
+                        <span class="difficulty-dot active"></span>
+                        <span class="difficulty-dot"></span>
+                        <span class="difficulty-label">Médio</span>
+                    </div>
+                    <button class="btn btn-primary" onclick="openGame('hacker')">Jogar</button>
+                </div>
+            </div>
+
+            <div class="game-card fade-in" data-game="bomba">
+                <div class="game-card-image">💣</div>
+                <div class="game-card-content">
+                    <h3 class="game-card-title">DESARME A BOMBA</h3>
+                    <p class="game-card-desc">Interprete as pistas e corte o fio correto antes que o tempo termine. Uma escolha errada e...</p>
+                    <div class="game-card-difficulty">
+                        <span class="difficulty-dot active"></span>
+                        <span class="difficulty-dot active"></span>
+                        <span class="difficulty-dot active"></span>
+                        <span class="difficulty-label">Difícil</span>
+                    </div>
+                    <button class="btn btn-primary" onclick="openGame('bomba')">Jogar</button>
+                </div>
+            </div>
+
+            <div class="game-card fade-in" data-game="codigo">
+                <div class="game-card-image">🔐</div>
+                <div class="game-card-content">
+                    <h3 class="game-card-title">CÓDIGO SECRETO</h3>
+                    <p class="game-card-desc">Memorize a sequência numérica e reproduza-a corretamente. A memória é sua única arma!</p>
+                    <div class="game-card-difficulty">
+                        <span class="difficulty-dot active"></span>
+                        <span class="difficulty-dot active"></span>
+                        <span class="difficulty-dot"></span>
+                        <span class="difficulty-label">Médio</span>
+                    </div>
+                    <button class="btn btn-primary" onclick="openGame('codigo')">Jogar</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Game Modal -->
+    <div class="modal-overlay" id="game-modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeGame()">×</button>
+            <div id="game-container"></div>
+        </div>
+    </div>
+
+    <!-- Ranking Section -->
+        <section id="ranking">
+            <div class="ranking-block-center">
+                <h2 class="section-title fade-in">RANKING GLOBAL</h2>
+                <p class="section-subtitle fade-in">Os melhores agentes do laboratório. Você está entre eles?</p>
+                <div class="ranking-container" id="ranking-container">
+            <div class="ranking-item fade-in">
+                <div class="ranking-position gold">1</div>
+                <div class="ranking-info">
+                    <div class="ranking-name">CyberNinja_99</div>
+                    <div class="ranking-class">Lenda Nexus</div>
+                </div>
+                <div class="ranking-score">1.250</div>
+            </div>
+            <div class="ranking-item fade-in">
+                <div class="ranking-position silver">2</div>
+                <div class="ranking-info">
+                    <div class="ranking-name">NeonPhantom</div>
+                    <div class="ranking-class">Agente Elite</div>
+                </div>
+                <div class="ranking-score">980</div>
+            </div>
+            <div class="ranking-item fade-in">
+                <div class="ranking-position bronze">3</div>
+                <div class="ranking-info">
+                    <div class="ranking-name">GlitchMaster</div>
+                    <div class="ranking-class">Agente Elite</div>
+                </div>
+                <div class="ranking-score">875</div>
+            </div>
+            <div class="ranking-item fade-in">
+                <div class="ranking-position">4</div>
+                <div class="ranking-info">
+                    <div class="ranking-name">QuantumByte</div>
+                    <div class="ranking-class">Especialista</div>
+                </div>
+                <div class="ranking-score">720</div>
+            </div>
+            <div class="ranking-item fade-in">
+                <div class="ranking-position">5</div>
+                <div class="ranking-info">
+                    <div class="ranking-name">PixelHunter</div>
+                    <div class="ranking-class">Especialista</div>
+                </div>
+                <div class="ranking-score">650</div>
+            </div>
+            <div class="ranking-item fade-in">
+                <div class="ranking-position">6</div>
+                <div class="ranking-info">
+                    <div class="ranking-name">NeonDrifter</div>
+                    <div class="ranking-class">Operador</div>
+                </div>
+                <div class="ranking-score">480</div>
+            </div>
+            <div class="ranking-item fade-in">
+                <div class="ranking-position">7</div>
+                <div class="ranking-info">
+                    <div class="ranking-name">CodeBreaker_X</div>
+                    <div class="ranking-class">Operador</div>
+                </div>
+                <div class="ranking-score">350</div>
+            </div>
+            <div class="ranking-item fade-in">
+                <div class="ranking-position">8</div>
+                <div class="ranking-info">
+                    <div class="ranking-name">ShadowReflex</div>
+                    <div class="ranking-class">Iniciante</div>
+                </div>
+                <div class="ranking-score">180</div>
+            </div>
+                </div>
+            </div>
+        </section>
+
+    <!-- About Section -->
+    <section id="sobre">
+        <h2 class="section-title fade-in">SOBRE A NEXUS</h2>
+        <p class="section-subtitle fade-in">Conheça o laboratório por trás dos desafios mais intensos do ciberespaço.</p>
+        <div class="about-grid">
+            <div class="about-card fade-in">
+                <span class="about-icon">🎯</span>
+                <h3>Missão</h3>
+                <p>Criar experiências interativas que desafiem os limites da mente humana, combinando tecnologia de ponta com design imersivo para transformar jogadores em agentes de elite.</p>
+            </div>
+            <div class="about-card fade-in">
+                <span class="about-icon">👁️</span>
+                <h3>Visão</h3>
+                <p>Ser a referência mundial em jogos de desafio mental e reflexo, onde cada partida é uma jornada de autodescoberta e superação de limites pessoais.</p>
+            </div>
+            <div class="about-card fade-in">
+                <span class="about-icon">⚡</span>
+                <h3>Valores</h3>
+                <p>Inovação constante, excelência técnica, comunidade unida e a crença de que todo jogador tem potencial ilimitado quando desafiado da forma certa.</p>
+            </div>
+            <div class="about-card fade-in">
+                <span class="about-icon">🚀</span>
+                <h3>Tecnologia</h3>
+                <p>Utilizamos engines proprietárias, algoritmos adaptativos de dificuldade e interfaces neurais para criar experiências que respondem ao seu ritmo de aprendizado.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contato">
+        <h2 class="section-title fade-in">CONTATO</h2>
+        <p class="section-subtitle fade-in">Entre em contato com o laboratório. Sua mensagem será criptografada e analisada.</p>
+        <div class="contact-container fade-in">
+            <form id="contact-form">
+                <div class="form-group">
+                    <label for="nome">Nome do Agente</label>
+                    <input type="text" id="nome" name="nome" placeholder="Digite seu codinome..." required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email Criptografado</label>
+                    <input type="email" id="email" name="email" placeholder="agente@nexus.lab" required>
+                </div>
+                <div class="form-group">
+                    <label for="mensagem">Mensagem</label>
+                    <textarea id="mensagem" name="mensagem" placeholder="Transmita sua mensagem..." required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Transmitir Mensagem</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">NEXUS ARCADE LABS</div>
+            <p class="footer-text">
+                Curso Técnico em Desenvolvimento de Sistemas Matutino - SENAC-DF<br>
+                Desenvolvido por Davi Elias
+            </p>
+            <div class="footer-icons">
+                <div class="footer-icon">◈</div>
+                <div class="footer-icon">◉</div>
+                <div class="footer-icon">◆</div>
+                <div class="footer-icon">▣</div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Global Score -->
+    <div class="global-score" id="global-score">
+        <div class="global-score-label">Pontuação Global</div>
+        <div class="global-score-value" id="global-score-value">0</div>
+        <div class="global-score-rank" id="global-score-rank">Iniciante</div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
